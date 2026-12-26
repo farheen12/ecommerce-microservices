@@ -9,9 +9,11 @@ Architecture
 - Resilience4J: Adds circuit breakers, retries, and rate limiting.
 Each service owns its data and communicates through APIs.
 Request flow
-A client request reaches the API Gateway, which routes it to the Order Service. The Order Service persists the order and checks stock through the Inventory Service. Eureka resolves service instances, while Resilience4J helps handle temporary failures and unavailable services.
+A client request reaches the API Gateway, which routes it to the Order Service. The Order Service persists the order and checks stock through the Inventory Service.
+Eureka resolves service instances, while Resilience4J helps handle temporary failures and unavailable services.
 Run locally
-Start Postgres with a separate database for each service. Store credentials in local, git-ignored configuration files. As components are added, start Eureka, the services, and the API Gateway. Use Spring Boot and Spring Cloud versions listed as compatible.
+Start Postgres with a separate database for each service. Store credentials in local, git-ignored configuration files.
+As components are added, start Eureka, the services, and the API Gateway. Use Spring Boot and Spring Cloud versions listed as compatible.
                          ┌─────────────────┐
                          │     Client      │
                          └────────┬────────┘
