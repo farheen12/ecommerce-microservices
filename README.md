@@ -8,35 +8,16 @@ Architecture
 - OpenFeign: Supports declarative HTTP calls between services.
 - Resilience4J: Adds circuit breakers, retries, and rate limiting.
 Each service owns its data and communicates through APIs.
+
 Request flow
-A client request reaches the API Gateway, which routes it to the Order Service. The Order Service persists the order and checks stock through the Inventory Service.
+A client request reaches the API Gateway, which routes it to the Order Service.
+The Order Service persists the order and checks stock through the Inventory Service.
 Eureka resolves service instances, while Resilience4J helps handle temporary failures and unavailable services.
+
 Run locally
-Start Postgres with a separate database for each service. Store credentials in local, git-ignored configuration files.
-As components are added, start Eureka, the services, and the API Gateway. Use Spring Boot and Spring Cloud versions listed as compatible.
-                         ┌─────────────────┐
-                         │     Client      │
-                         └────────┬────────┘
-                                  │ HTTP request
-                                  ▼
-                         ┌─────────────────┐
-                         │   API Gateway   │
-                         └────────┬────────┘
-                                  │ routes request
-                                  ▼
-┌──────────────────────┐   ┌──────┴──────────┐
-│  Eureka Discovery    │◀──│  Order Service  │
-│  registers services  │   └──────┬──────────┘
-└──────────────────────┘          │
-                          Feign + Resilience4J
-                                  │ check stock
-                                  ▼
-                         ┌─────────────────┐
-                         │Inventory Service│
-                         └────────┬────────┘
-                                  │
-              ┌───────────────────┴──────────────────┐
-              ▼                                      ▼
-     ┌─────────────────┐                    ┌─────────────────┐
-     │  Order Database │                    │Inventory Database│
-     └─────────────────┘                    └─────────────────┘
+Start Postgres with a separate database for each service.
+Store credentials in local, git-ignored configuration files.
+As components are added, start Eureka, the services, and the API Gateway. 
+Use Spring Boot and Spring Cloud versions listed as compatible.
+                               ▼
+    
